@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Simulado - Teoria Geral do Estado</title>
+<style>
+body { font-family: Arial; margin: 40px; background:#f4f4f4; }
+h1 { text-align:center; }
+.question { margin-bottom:20px; padding:15px; background:white; border-radius:8px; }
+button { padding:10px 20px; font-size:16px; }
+#result { font-size:20px; margin-top:20px; }
+.correct { color:green; }
+.wrong { color:red; }
+</style>
+</head>
+<body>
+
+<h1>Simulado - Teoria Geral do Estado</h1>
+<form id="quizForm"></form>
+<button onclick="submitQuiz()">Finalizar Prova</button>
+<div id="result"></div>
+
+<script>
+const questions = [
+{q:"1) A sociedade natural decorre:", a:["De contrato formal","Da imposição estatal","Da natureza humana","Da religião"], correct:2},
+{q:"2) 'O homem é um animal político' é de:", a:["Hobbes","Locke","Aristóteles","Rousseau"], correct:2},
+{q:"3) O estado de natureza em Hobbes é:", a:["Harmônico","Violento","Democrático","Religioso"], correct:1},
+{q:"4) A vontade geral é conceito de:", a:["Locke","Hobbes","Rousseau","Kelsen"], correct:2},
+{q:"5) Elemento essencial da sociedade:", a:["Constituição escrita","Finalidade social","Território fixo","Exército"], correct:1},
+{q:"6) O princípio da causalidade aplica-se ao:", a:["Direito","Mundo físico","Moral","Contrato social"], correct:1},
+{q:"7) O princípio da imputação aplica-se ao:", a:["Mundo ético","Gravidade","Biologia","Química"], correct:0},
+{q:"8) Norma jurídica é:", a:["Unilateral","Imperativa simples","Imperativo-atributiva","Opcional"], correct:2},
+{q:"9) Bilateralidade significa:", a:["Relação entre sujeitos","Religião","Estado absoluto","Lei natural"], correct:0},
+{q:"10) Bem comum é:", a:["Soma de vontades","Interesse do governante","Condições de desenvolvimento humano","Riqueza material"], correct:2},
+
+{q:"11) Locke defendia direitos naturais como:", a:["Força","Propriedade","Absolutismo","Guerra"], correct:1},
+{q:"12) O contrato em Hobbes cria:", a:["Democracia direta","Homem artificial (Estado)","Anarquia","Igreja"], correct:1},
+{q:"13) Reiteração significa:", a:["Mudança constante","Repetição organizada","Força militar","Tradição religiosa"], correct:1},
+{q:"14) Adequação exige:", a:["Uniformidade mundial","Compatibilidade cultural","Centralização absoluta","Religião oficial"], correct:1},
+{q:"15) Poder legítimo é:", a:["Imposto pela força","Consentido","Hereditariedade","Militar"], correct:1},
+{q:"16) Anarquismo defende:", a:["Necessidade do poder","Supremacia do Estado","Inexistência do poder","Monarquia"], correct:2},
+{q:"17) Determinismo entende que:", a:["Homem decide tudo","Fatores externos determinam","Poder é ilegítimo","Contrato é essencial"], correct:1},
+{q:"18) Finalismo sustenta que:", a:["Homem é protagonista","Nada pode mudar","Só economia importa","Lei natural domina"], correct:0},
+{q:"19) Mundo físico é regido por:", a:["Imputação","Moral","Causalidade","Contrato"], correct:2},
+{q:"20) Mundo social envolve:", a:["Automatismo","Imputação","Gravidade","Biologia"], correct:1},
+
+{q:"21) Adultério hoje no Brasil é:", a:["Crime","Infração administrativa","Conduta moral sem crime","Contravenção"], correct:2},
+{q:"22) Sociedade exige:", a:["Apenas pessoas reunidas","Finalidade, ordem e poder","Religião comum","Território fixo"], correct:1},
+{q:"23) Rousseau influenciou:", a:["Revolução Francesa","Monarquia absoluta","Império Romano","Feudalismo"], correct:0},
+{q:"24) Hobbes justificava:", a:["Democracia radical","Poder forte","Anarquia","Igualdade absoluta"], correct:1},
+{q:"25) Locke defendia limitação:", a:["Do povo","Da propriedade","Do poder estatal","Da liberdade"], correct:2},
+{q:"26) Montesquieu criticava:", a:["Estado natural violento","Contrato social","Separação de poderes","Lei natural"], correct:0},
+{q:"27) Sociedade contratual baseia-se em:", a:["Natureza humana","Vontade","Religião","Economia"], correct:1},
+{q:"28) Sociedade natural baseia-se em:", a:["Contrato","Força","Natureza humana","Estado"], correct:2},
+{q:"29) Poder social implica:", a:["Ausência de autoridade","Submissão recíproca","Igualdade absoluta","Caos"], correct:1},
+{q:"30) Ordem social difere da física porque:", a:["Não tem regras","Depende de vontade","É automática","É biológica"], correct:1},
+
+{q:"31) Moral é:", a:["Bilateral","Coercível","Unilateral","Estatal"], correct:2},
+{q:"32) Direito é:", a:["Unilateral","Sem sanção","Imperativo-atributivo","Opcional"], correct:2},
+{q:"33) Kelsen distingue:", a:["Estado e moral","Causalidade e imputação","Contrato e natureza","Poder e força"], correct:1},
+{q:"34) Finalidade social busca:", a:["Riqueza","Bem comum","Força","Expansão militar"], correct:1},
+{q:"35) Estado é:", a:["Pessoa jurídica","Pessoa física","Contrato privado","Empresa"], correct:0},
+{q:"36) Bem comum envolve:", a:["Só economia","Só religião","Condições sociais amplas","Só política"], correct:2},
+{q:"37) Sociedade não é:", a:["Agrupamento simples","Organização ordenada","Estrutura com poder","Finalidade comum"], correct:0},
+{q:"38) Contrato social visa:", a:["Eliminar liberdade","Garantir segurança","Criar religião","Acabar com leis"], correct:1},
+{q:"39) Vontade geral difere da:", a:["Vontade coletiva","Vontade individual","Vontade divina","Lei natural"], correct:1},
+{q:"40) Poder totalitário é:", a:["Consentido","Ilegítimo","Popular","Democrático"], correct:1},
+
+{q:"41) Sociedade exige ordem baseada em:", a:["Causalidade física","Imputação normativa","Religião","Força"], correct:1},
+{q:"42) Aristóteles defendia:", a:["Sociedade artificial","Natureza política do homem","Anarquia","Contrato formal"], correct:1},
+{q:"43) Hobbes via o homem como:", a:["Naturalmente bom","Lobo do homem","Cooperativo","Divino"], correct:1},
+{q:"44) Rousseau via o homem natural como:", a:["Hostil","Bom","Violento","Tirânico"], correct:1},
+{q:"45) Poder surge para:", a:["Destruir sociedade","Garantir finalidade social","Eliminar moral","Substituir cultura"], correct:1},
+{q:"46) Adequação considera:", a:["Cultura","Aleatoriedade","Religião obrigatória","Uniformidade"], correct:0},
+{q:"47) Reiteração gera:", a:["Instabilidade","Segurança","Caos","Mudança total"], correct:1},
+{q:"48) Determinismo relaciona-se a:", a:["Virtude","Fortuna externa","Contrato","Consentimento"], correct:1},
+{q:"49) Finalismo aproxima-se de:", a:["Virtude ativa","Passividade","Força bruta","Imposição divina"], correct:0},
+{q:"50) Poder legítimo depende de:", a:["Medo","Consentimento social","Violência","Herança"], correct:1},
+];
+
+const form = document.getElementById("quizForm");
+
+questions.forEach((item, index)=>{
+  const div = document.createElement("div");
+  div.className="question";
+  div.innerHTML = `<p>${item.q}</p>` + 
+    item.a.map((opt,i)=>`<label><input type="radio" name="q${index}" value="${i}"> ${opt}</label><br>`).join("");
+  form.appendChild(div);
+});
+
+function submitQuiz(){
+  let score=0;
+  questions.forEach((item,index)=>{
+    const answer=document.querySelector(`input[name="q${index}"]:checked`);
+    if(answer && parseInt(answer.value)===item.correct){ score++; }
+  });
+  document.getElementById("result").innerHTML =
+  `<p>Você acertou ${score} de 50 questões.</p>
+   <p>Aproveitamento: ${(score/50*100).toFixed(1)}%</p>`;
+}
+</script>
+
+</body>
+</html>
